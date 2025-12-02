@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tenant Screening & Risk-Assessor + Turnover Predictor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Tenant Screening & Risk-Assessor</h1>
+        <p class="app-subtitle">Static AI-style sandbox for tenant risk & churn assessment · RealPage-inspired concept</p>
+      </div>
+      <div class="badge-pill">Static · No backend · GitHub deployable</div>
+    </header>
+
+    <main class="app-layout">
+      <aside class="left-panel">
+        <section class="panel">
+          <h2 class="panel-title">Sample Personas</h2>
+          <p class="panel-subtitle">Click to auto-fill the form with realistic tenant profiles.</p>
+          <div class="persona-list">
+            <button class="persona-card" onclick='applyPersona("starter")'>
+              <div class="persona-name">Early-career renter</div>
+              <div class="persona-meta">High rent-to-income · Low history</div>
+              <div class="persona-tags">
+                <span class="pill pill-warn">Moderate risk</span>
+                <span class="pill pill-soft">Short stay</span>
+              </div>
+            </button>
+            <button class="persona-card" onclick='applyPersona("stable")'>
+              <div class="persona-name">Stable long-term tenant</div>
+              <div class="persona-meta">Strong income · Clean record</div>
+              <div class="persona-tags">
+                <span class="pill pill-good">Low risk</span>
+                <span class="pill pill-soft">High retention</span>
+              </div>
+            </button>
+            <button class="persona-card" onclick='applyPersona("family")'>
+              <div class="persona-name">Price-sensitive family</div>
+              <div class="persona-meta">Stable job · Higher utilization</div>
+              <div class="persona-tags">
+                <span class="pill pill-warn">Medium risk</span>
+                <span class="pill pill-soft">Value focused</span>
+              </div>
+            </button>
+            <button class="persona-card" onclick='applyPersona("nomad")'>
+              <div class="persona-name">Digital nomad</div>
+              <div class="persona-meta">Strong income · Very short stays</div>
+              <div class="persona-tags">
+                <span class="pill pill-good">Low credit risk</span>
+                <span class="pill pill-soft">High churn risk</span>
+              </div>
+            </button>
+            <button class="persona-card" onclick='applyPersona("stressed")'>
+              <div class="persona-name">Financially stressed tenant</div>
+              <div class="persona-meta">Tight income · Service-heavy</div>
+              <div class="persona-tags">
+                <span class="pill pill-bad">High risk</span>
+                <span class="pill pill-soft">Likely churn</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel highlights-panel">
+          <h2 class="panel-title">Portfolio Scenario (What-if)</h2>
+          <p class="panel-subtitle">
+            Use personas and policy modes to imagine how your screening strategy shapes portfolio risk.
+          </p>
+          <ul class="hint-list">
+            <li>Experiment with <strong>Conservative vs Balanced vs Aggressive</strong> policy below.</li>
+            <li>Think in distributions: 10% high-risk, 20% medium, 70% low-risk tenants.</li>
+            <li>Use this as a conversation starter around <strong>screening, pricing and retention policy.</strong></li>
+          </ul>
+        </section>
+      </aside>
+
+      <section class="main-panel">
+        <section class="panel">
+          <h2 class="panel-title">Applicant Inputs</h2>
+          <p class="panel-subtitle">Adjust numbers or pick a persona on the left. All data stays in the browser.</p>
+
+          <div class="policy-row">
+            <span class="policy-label">Screening policy mode</span>
+            <div class="policy-toggle">
+              <button class="policy-pill active" data-mode="balanced" onclick="setPolicyMode(event)">Balanced</button>
+              <button class="policy-pill" data-mode="conservative" onclick="setPolicyMode(event)">Conservative</button>
+              <button class="policy-pill" data-mode="aggressive" onclick="setPolicyMode(event)">Aggressive</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Monthly Income (₹)</label>
+              <input id="income" type="number" min="0" placeholder="60000" />
+            </div>
+            <div class="field">
+              <label>Monthly Rent (₹)</label>
+              <input id="rent" type="number" min="0" placeholder="22000" />
+            </div>
+            <div class="field">
+              <label>Employment Stability (1–10)</label>
+              <input id="employment" type="number" min="1" max="10" placeholder="7" />
+            </div>
+            <div class="field">
+              <label>Late Payments (last 12 months)</label>
+              <input id="late" type="number" min="0" placeholder="0" />
+            </div>
+            <div class="field">
+              <label>Service Requests (last 12 months)</label>
+              <input id="sr" type="number" min="0" placeholder="3" />
+            </div>
+            <div class="field">
+              <label>Months Stayed in Current Unit</label>
+              <input id="stay" type="number" min="0" placeholder="18" />
+            </div>
+          </div>
+          <button class="primary-btn" onclick="assess()">Run Assessment</button>
+        </section>
+
+        <section class="panel results-panel">
+          <h2 class="panel-title">Screening Decision & Insights</h2>
+          <div id="results" class="results-body">
+            <p class="placeholder-text">Run an assessment to see risk, churn, policy effect and recommended actions.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
